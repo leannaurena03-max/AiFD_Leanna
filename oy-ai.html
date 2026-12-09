@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oy, A.I. — Reading Response</title>
+  <style>
+    :root {
+      --paper: #f3f0e8;
+      --ink: #20231f;
+      --muted: #6d7169;
+      --line: #d8d3c7;
+      --gold: #b58a39;
+      --gold-soft: #e8d8ae;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.75;
+    }
+
+    .page {
+      width: min(100% - 40px, 920px);
+      margin: 0 auto;
+      padding: 42px 0 80px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 72px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .back:hover { color: var(--ink); }
+
+    header {
+      border-top: 1px solid var(--ink);
+      padding-top: 20px;
+      margin-bottom: 76px;
+    }
+
+    .eyebrow {
+      margin: 0 0 20px;
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(3.2rem, 9vw, 7.8rem);
+      font-weight: 700;
+      letter-spacing: -0.08em;
+      line-height: 0.88;
+    }
+
+    .subtitle {
+      max-width: 560px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+
+    .response {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 650px);
+      gap: 52px;
+      align-items: start;
+    }
+
+    .side-note {
+      border-top: 3px solid var(--gold);
+      padding-top: 13px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .side-note strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 1.15rem;
+      letter-spacing: 0;
+    }
+
+    .writing p {
+      margin: 0 0 30px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+      line-height: 1.82;
+    }
+
+    .writing p:first-child::first-letter {
+      float: left;
+      margin: 8px 10px 0 0;
+      color: var(--gold);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 0.78;
+    }
+
+    blockquote {
+      position: relative;
+      margin: 42px 0;
+      padding: 25px 0 25px 25px;
+      border-left: 3px solid var(--gold);
+      color: #4e514a;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 70px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 650px) {
+      .page { width: min(100% - 28px, 920px); padding-top: 25px; }
+      .back { margin-bottom: 52px; }
+      header { margin-bottom: 52px; }
+      .response { display: block; }
+      .side-note { display: inline-block; margin-bottom: 34px; }
+      footer { display: block; }
+      footer span { display: block; margin-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="index.html">← Back to Index</a>
+
+    <header>
+      <p class="eyebrow">Reading Response / Artificial Intelligence</p>
+      <h1>Oy, A.I.</h1>
+      <p class="subtitle">On technology, dissatisfaction, and the human creativity behind the tools we build.</p>
+    </header>
+
+    <section class="response" aria-label="Reading response">
+      <aside class="side-note">
+        <strong>01</strong>
+        Jaron Lanier
+      </aside>
+
+      <article class="writing">
+        <p>What stood out to me the most in Jaron Lanier’s article was his analogy of the golden calf. In the Bible, Moses was leading the Israelites away from slavery, and despite God providing them with manna, water, and meat throughout their journey, they were still dissatisfied. They continuously wanted more and eventually fell back into old, destructive habits.</p>
+
+        <p>I see a similarity in how we approach technology today. Even before AI became so accessible, technology was already advancing at an incredibly fast pace. Yet, we get so caught up in what we don’t have that we forget to appreciate what we already have. We latch onto the newest, shiniest thing, thinking it will somehow make our lives better, without considering whether we actually need it or if we’re creating new problems for ourselves.</p>
+
+        <blockquote>When does the desire for more become destructive?</blockquote>
+
+        <p>Throughout this semester, I’ve gained a greater appreciation for AI and what it allows me to accomplish creatively. However, there was still a lot of personal decision-making, experimentation, and trial and error behind each of my projects. I don’t think AI itself is the problem, but rather our tendency as humans to never be satisfied.</p>
+
+        <p>There is nothing wrong with wanting to advance, but when does that desire for more become destructive? I think AI is an incredible tool, but we should be mindful of how much power we give it and not lose sight of the human creativity that made it possible in the first place.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>Creative Practice &amp; Reflection</span>
+      <span>2026</span>
+    </footer>
+  </main>
+</body>
+</html>
