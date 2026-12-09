@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forecast: You — Outfit Generator</title>
+  <style>
+    :root {
+      --paper: #f3f2eb;
+      --ink: #242925;
+      --green: #204b3b;
+      --muted: #586359;
+      --line: #c9d0c5;
+      --cream: #e8e6dc;
+      --burgundy: #743b43;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .shell { width: min(1180px, 90%); margin: auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    header a { color: inherit; text-decoration: none; }
+    .mark { color: var(--green); font-weight: bold; }
+    main { padding: 70px 0 100px; }
+    .intro { max-width: 760px; margin-bottom: 52px; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--green);
+      font: 11px monospace;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(56px, 10vw, 132px);
+      letter-spacing: -.09em;
+      line-height: .82;
+    }
+    h1 span { display: block; color: var(--green); }
+    .intro p {
+      max-width: 470px;
+      margin: 30px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .generator {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .controls, .result {
+      border: 1px solid var(--line);
+      background: rgba(232, 230, 220, .45);
+    }
+    .controls { padding: 28px; }
+    .panel-label {
+      margin: 0 0 30px;
+      color: var(--green);
+      font: 11px monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    label {
+      display: block;
+      margin: 23px 0 8px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    select {
+      width: 100%;
+      padding: 14px 12px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+    }
+    button {
+      width: 100%;
+      margin-top: 30px;
+      padding: 16px;
+      border: 0;
+      background: var(--green);
+      color: var(--paper);
+      cursor: pointer;
+      font: bold 11px monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    button:hover { background: var(--burgundy); }
+    .result {
+      position: relative;
+      min-height: 500px;
+      padding: 30px;
+      overflow: hidden;
+      background: var(--green);
+      color: var(--paper);
+    }
+    .result::before {
+      content: "✳";
+      position: absolute;
+      top: -42px;
+      right: 10px;
+      color: rgba(243, 242, 235, .12);
+      font-size: 230px;
+      line-height: 1;
+    }
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid rgba(243, 242, 235, .35);
+      padding-bottom: 18px;
+      font: 10px monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .result h2 {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 48px 0 24px;
+      font-size: clamp(30px, 5vw, 64px);
+      letter-spacing: -.065em;
+      line-height: .95;
+    }
+    .look {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 34px 0;
+    }
+    .look-item {
+      min-height: 128px;
+      padding: 15px;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .look-item b { display: block; margin-bottom: 12px; font-size: 27px; }
+    .look-item span { font-size: 12px; line-height: 1.3; }
+    .description {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      font: 11px monospace;
+      letter-spacing: .05em;
+    }
+    @media (max-width: 760px) {
+      main { padding-top: 45px; }
+      .generator { grid-template-columns: 1fr; }
+      .result { min-height: 430px; }
+      .look-item { min-height: 112px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <a class="mark" href="index.html">✳ LEANNA URENA</a>
+    <span>Experimental Piece / 2026</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">A personal styling forecast</p>
+      <h1>FORECAST:<span>YOU</span></h1>
+      <p>What we wear responds to more than temperature. Choose a moment, and receive a look for the version of yourself you are stepping into.</p>
+    </section>
+
+    <section class="generator" aria-label="Outfit generator">
+      <form class="controls" id="form">
+        <p class="panel-label">01 / Set the conditions</p>
+
+        <label for="occasion">Occasion</label>
+        <select id="occasion">
+          <option value="date">Winter date</option>
+          <option value="stroll">Fall afternoon stroll</option>
+          <option value="museum">Rainy museum visit</option>
+          <option value="dinner">Late-night dinner</option>
+          <option value="class">First day of class</option>
+        </select>
+
+        <label for="weather">Weather</label>
+        <select id="weather">
+          <option value="cold">Cold and clear</option>
+          <option value="windy">Windy and transitional</option>
+          <option value="rainy">Rainy and grey</option>
+          <option value="mild">Mild with a little sun</option>
+        </select>
+
+        <label for="mood">Mood</label>
+        <select id="mood">
+          <option value="romantic">Soft / romantic</option>
+          <option value="confident">Confident / put together</option>
+          <option value="relaxed">Relaxed / low-key</option>
+          <option value="mysterious">Mysterious / dramatic</option>
+        </select>
+
+        <button type="submit">Generate my forecast ↗</button>
+      </form>
+
+      <article class="result" id="result" aria-live="polite">
+        <div class="result-top"><span>Today’s style forecast</span><span id="temperature">42°F / NYC</span></div>
+        <h2 id="headline">A winter date with a soft forecast.</h2>
+        <div class="look">
+          <div class="look-item"><b>▱</b><span id="top">Chocolate-brown knit</span></div>
+          <div class="look-item"><b>◒</b><span id="layer">Long wool coat</span></div>
+          <div class="look-item"><b>◯</b><span id="shoe">Leather boots</span></div>
+        </div>
+        <p class="description" id="description">Warm, polished, and slightly romantic. Add one muted burgundy detail to keep the look from feeling too predictable.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer><div class="shell">ART 3041 / A.I. FOR DESIGNERS / EXPERIMENTAL PROTOTYPE</div></footer>
+
+  <script>
+    const data = {
+      date: {
+        headline: 'A winter date with a soft forecast.', top: 'Chocolate-brown knit', layer: 'Long wool coat', shoe: 'Leather boots', temp: '42°F / NYC',
+        text: 'Warm, polished, and slightly romantic. Add one muted burgundy detail to keep the look from feeling too predictable.'
+      },
+      stroll: {
+        headline: 'A fall stroll with an easy forecast.', top: 'Cream crewneck sweater', layer: 'Deep olive overshirt', shoe: 'Clean sneakers', temp: '58°F / NYC',
+        text: 'Comfortable enough to wander, but considered enough to look intentional. Let the changing leaves do the color work.'
+      },
+      museum: {
+        headline: 'A rainy museum day with a quiet forecast.', top: 'Charcoal turtleneck', layer: 'Water-resistant trench', shoe: 'Black ankle boots', temp: '49°F / NYC',
+        text: 'A darker, layered look for moving between galleries and the street. Keep the silhouette simple and let the texture speak.'
+      },
+      dinner: {
+        headline: 'Late-night dinner with a confident forecast.', top: 'Black fitted top', layer: 'Structured blazer', shoe: 'Pointed loafers', temp: '54°F / NYC',
+        text: 'Sharp without feeling formal. The outfit should look like you made an effort, but never like the outfit is wearing you.'
+      },
+      class: {
+        headline: 'First-day energy with a balanced forecast.', top: 'White tee and knit vest', layer: 'Relaxed utility jacket', shoe: 'Retro sneakers', temp: '61°F / NYC',
+        text: 'A practical look with one strong detail. Start the day comfortable, then let the outfit become more expressive as you settle in.'
+      }
+    };
+
+    const form = document.querySelector('#form');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const selected = data[document.querySelector('#occasion').value];
+      const weather = document.querySelector('#weather').selectedOptions[0].textContent;
+      const mood = document.querySelector('#mood').selectedOptions[0].textContent.split(' / ')[0];
+      document.querySelector('#headline').textContent = selected.headline;
+      document.querySelector('#top').textContent = selected.top;
+      document.querySelector('#layer').textContent = selected.layer;
+      document.querySelector('#shoe').textContent = selected.shoe;
+      document.querySelector('#temperature').textContent = selected.temp;
+      document.querySelector('#description').textContent = `${selected.text} The ${weather.toLowerCase()} and ${mood.toLowerCase()} mood shape the final styling direction.`;
+    });
+  </script>
+</body>
+</html>
